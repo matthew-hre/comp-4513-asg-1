@@ -132,16 +132,15 @@ This is a NodeJS REST API that serves data regarding songs, artists, and genres 
 
 | Method | Endpoint | Description | Completed |
 |--------|----------|-------------|-----------|
-| GET | `/api/playlists` | All playlists | ❌ |
 | GET | `/api/playlists/:id` | Songs in playlist | ❌ |
 
 ### Mood
 
 | Method | Endpoint | Description | Completed |
 |--------|----------|-------------|-----------|
-| GET | `/api/mood/dancing/:count` | Top N songs by danceability | ❌ |
-| GET | `/api/mood/happy/:count` | Top N songs by valence | ❌ |
-| GET | `/api/mood/coffee/:count` | Top N songs by liveness/acousticness | ❌ |
-| GET | `/api/mood/studying/:count` | Top N songs by energy×speechiness | ❌ |
+| GET | `/api/mood/dancing/:count` | Top N songs by danceability | ✅ |
+| GET | `/api/mood/happy/:count` | Top N songs by valence | ✅ |
+| GET | `/api/mood/coffee/:count` | Top N songs by liveness/acousticness | ✅ |
+| GET | `/api/mood/studying/:count` | Top N songs by energy×speechiness | ✅ |
 
 > **Note:** Mood routes default to 20 if count is missing, < 1, or > 20
