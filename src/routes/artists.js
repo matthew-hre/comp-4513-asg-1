@@ -15,7 +15,7 @@ router.get("/", (_req, res) => {
         a.spotify_desc,
         t.type_name as types
       FROM artists a
-      LEFT JOIN types t ON a.artist_type_id = t.type_id
+      INNER JOIN types t ON a.artist_type_id = t.type_id
       ORDER BY a.artist_name ASC`
     ).all();
     res.json(artists);
@@ -72,7 +72,7 @@ router.get("/:id", (req, res) => {
         a.spotify_desc,
         t.type_name as types
       FROM artists a
-      LEFT JOIN types t ON a.artist_type_id = t.type_id
+      INNER JOIN types t ON a.artist_type_id = t.type_id
       WHERE a.artist_id = ?`
     ).get(id);
 

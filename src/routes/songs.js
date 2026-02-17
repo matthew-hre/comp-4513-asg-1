@@ -24,8 +24,8 @@ router.get("/", (_req, res) => {
         json_object('artist_id', a.artist_id, 'artist_name', a.artist_name) as artist,
         json_object('genre_id', g.genre_id, 'genre_name', g.genre_name) as genre
       FROM songs s
-      LEFT JOIN artists a ON s.artist_id = a.artist_id
-      LEFT JOIN genres g ON s.genre_id = g.genre_id
+      INNER JOIN artists a ON s.artist_id = a.artist_id
+      INNER JOIN genres g ON s.genre_id = g.genre_id
       ORDER BY s.title ASC
     `).all();
 
@@ -78,8 +78,8 @@ router.get("/sort/:order", (req, res) => {
         json_object('artist_id', a.artist_id, 'artist_name', a.artist_name) as artist,
         json_object('genre_id', g.genre_id, 'genre_name', g.genre_name) as genre
       FROM songs s
-      LEFT JOIN artists a ON s.artist_id = a.artist_id
-      LEFT JOIN genres g ON s.genre_id = g.genre_id
+      INNER JOIN artists a ON s.artist_id = a.artist_id
+      INNER JOIN genres g ON s.genre_id = g.genre_id
       ORDER BY ${orderByMap[order]} ASC
     `).all();
 
@@ -124,8 +124,8 @@ router.get("/artist/:id", (req, res) => {
         json_object('artist_id', a.artist_id, 'artist_name', a.artist_name) as artist,
         json_object('genre_id', g.genre_id, 'genre_name', g.genre_name) as genre
       FROM songs s
-      LEFT JOIN artists a ON s.artist_id = a.artist_id
-      LEFT JOIN genres g ON s.genre_id = g.genre_id
+      INNER JOIN artists a ON s.artist_id = a.artist_id
+      INNER JOIN genres g ON s.genre_id = g.genre_id
       WHERE s.artist_id = ?
       ORDER BY s.title ASC
     `).all(id);
@@ -172,8 +172,8 @@ router.get("/genre/:id", (req, res) => {
         json_object('artist_id', a.artist_id, 'artist_name', a.artist_name) as artist,
         json_object('genre_id', g.genre_id, 'genre_name', g.genre_name) as genre
       FROM songs s
-      LEFT JOIN artists a ON s.artist_id = a.artist_id
-      LEFT JOIN genres g ON s.genre_id = g.genre_id
+      INNER JOIN artists a ON s.artist_id = a.artist_id
+      INNER JOIN genres g ON s.genre_id = g.genre_id
       WHERE s.genre_id = ?
       ORDER BY s.title ASC
     `).all(id);
@@ -214,8 +214,8 @@ router.get("/search/begin/:substring", (req, res) => {
         json_object('artist_id', a.artist_id, 'artist_name', a.artist_name) as artist,
         json_object('genre_id', g.genre_id, 'genre_name', g.genre_name) as genre
       FROM songs s
-      LEFT JOIN artists a ON s.artist_id = a.artist_id
-      LEFT JOIN genres g ON s.genre_id = g.genre_id
+      INNER JOIN artists a ON s.artist_id = a.artist_id
+      INNER JOIN genres g ON s.genre_id = g.genre_id
       WHERE s.title LIKE ?
       ORDER BY s.title ASC
     `).all(`${substring}%`);
@@ -258,8 +258,8 @@ router.get("/search/any/:substring", (req, res) => {
         json_object('artist_id', a.artist_id, 'artist_name', a.artist_name) as artist,
         json_object('genre_id', g.genre_id, 'genre_name', g.genre_name) as genre
       FROM songs s
-      LEFT JOIN artists a ON s.artist_id = a.artist_id
-      LEFT JOIN genres g ON s.genre_id = g.genre_id
+      INNER JOIN artists a ON s.artist_id = a.artist_id
+      INNER JOIN genres g ON s.genre_id = g.genre_id
       WHERE s.title LIKE ?
       ORDER BY s.title ASC
     `).all(`%${substring}%`);
@@ -302,8 +302,8 @@ router.get("/search/year/:year", (req, res) => {
         json_object('artist_id', a.artist_id, 'artist_name', a.artist_name) as artist,
         json_object('genre_id', g.genre_id, 'genre_name', g.genre_name) as genre
       FROM songs s
-      LEFT JOIN artists a ON s.artist_id = a.artist_id
-      LEFT JOIN genres g ON s.genre_id = g.genre_id
+      INNER JOIN artists a ON s.artist_id = a.artist_id
+      INNER JOIN genres g ON s.genre_id = g.genre_id
       WHERE s.year = ?
       ORDER BY s.title ASC
     `).all(year);
@@ -346,8 +346,8 @@ router.get("/:id", (req, res) => {
         json_object('artist_id', a.artist_id, 'artist_name', a.artist_name) as artist,
         json_object('genre_id', g.genre_id, 'genre_name', g.genre_name) as genre
       FROM songs s
-      LEFT JOIN artists a ON s.artist_id = a.artist_id
-      LEFT JOIN genres g ON s.genre_id = g.genre_id
+      INNER JOIN artists a ON s.artist_id = a.artist_id
+      INNER JOIN genres g ON s.genre_id = g.genre_id
       WHERE s.song_id = ?
     `).get(id);
 

@@ -32,8 +32,8 @@ router.get("/dancing/:count?", (req, res) => {
         json_object('artist_id', a.artist_id, 'artist_name', a.artist_name) as artist,
         json_object('genre_id', g.genre_id, 'genre_name', g.genre_name) as genre
       FROM songs s
-      LEFT JOIN artists a ON s.artist_id = a.artist_id
-      LEFT JOIN genres g ON s.genre_id = g.genre_id
+      INNER JOIN artists a ON s.artist_id = a.artist_id
+      INNER JOIN genres g ON s.genre_id = g.genre_id
       ORDER BY s.danceability DESC
       LIMIT ?
     `).all(count);
@@ -80,8 +80,8 @@ router.get("/happy/:count?", (req, res) => {
         json_object('artist_id', a.artist_id, 'artist_name', a.artist_name) as artist,
         json_object('genre_id', g.genre_id, 'genre_name', g.genre_name) as genre
       FROM songs s
-      LEFT JOIN artists a ON s.artist_id = a.artist_id
-      LEFT JOIN genres g ON s.genre_id = g.genre_id
+      INNER JOIN artists a ON s.artist_id = a.artist_id
+      INNER JOIN genres g ON s.genre_id = g.genre_id
       ORDER BY s.valence DESC
       LIMIT ?
     `).all(count);
@@ -129,8 +129,8 @@ router.get("/coffee/:count?", (req, res) => {
         json_object('artist_id', a.artist_id, 'artist_name', a.artist_name) as artist,
         json_object('genre_id', g.genre_id, 'genre_name', g.genre_name) as genre
       FROM songs s
-      LEFT JOIN artists a ON s.artist_id = a.artist_id
-      LEFT JOIN genres g ON s.genre_id = g.genre_id
+      INNER JOIN artists a ON s.artist_id = a.artist_id
+      INNER JOIN genres g ON s.genre_id = g.genre_id
       ORDER BY CASE WHEN s.acousticness = 0 THEN 0 ELSE s.liveness / s.acousticness END DESC
       LIMIT ?
     `).all(count);
@@ -178,8 +178,8 @@ router.get("/studying/:count?", (req, res) => {
         json_object('artist_id', a.artist_id, 'artist_name', a.artist_name) as artist,
         json_object('genre_id', g.genre_id, 'genre_name', g.genre_name) as genre
       FROM songs s
-      LEFT JOIN artists a ON s.artist_id = a.artist_id
-      LEFT JOIN genres g ON s.genre_id = g.genre_id
+      INNER JOIN artists a ON s.artist_id = a.artist_id
+      INNER JOIN genres g ON s.genre_id = g.genre_id
       ORDER BY s.energy * s.speechiness ASC
       LIMIT ?
     `).all(count);
