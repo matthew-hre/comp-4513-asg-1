@@ -2,7 +2,7 @@
 
 ## Disclaimer
 
-> As of writing this, none of the code in this repository has been AI generated. Any AI-esque code is a result of the [Sapir-Whorf Hypothesis](https://en.wikipedia.org/wiki/Linguistic_relativity) via myself working with LLMs both professionally and personally for an extended period of time. TL;DR: I write like a robot now. Sorry.
+> None of the core source code in this repository has been AI generated. Some of the documentation and the initial Nix flake were authored by AI, and a RAG (Retrieval Augmented Generation) model was used to assist with details regarding Bun's SQLite driver. Some mild tab completion was used, but nothing beyond what an LSP could reasonably provide.
 
 ## Overview
 
@@ -12,137 +12,124 @@ This is a NodeJS REST API that serves data regarding songs, artists, and genres 
 
 1. Clone the repository:
 
-    ```bash
-    git clone https://github.com/matthew-hre/comp-4513-asg-1.git
-    cd comp-4513-asg-1
-    ```
+   ```bash
+   git clone https://github.com/matthew-hre/comp-4513-asg-1.git
+   cd comp-4513-asg-1
+   ```
 
 2. Install dependencies:
 
-    > A couple notes here:
-    >
-    > 1. I run NixOS as my main OS, so I use Nix for development environments. If you don't use Nix, you can skip the `nix develop` step.
-    > 2. I use `bun` over `npm`, as I find it's faster and plays nicer on my system. Theoretically this should just work with `npm install` as well.
-    > 3. There is an `.envrc` file for `direnv` to automatically load the development environment. If you don't know what that is, you can ignore it.
+   > A couple notes here:
+   >
+   > 1. I run NixOS as my main OS, so I use Nix for development environments. If you don't use Nix, you can skip the `nix develop` step.
+   > 2. I use `bun` over `npm`, as I find it's faster, I like it's sqlite driver, and it plays nicer on my system.
+   > 3. There is an `.envrc` file for `direnv` to automatically load the development environment. If you don't know what that is, you can ignore it.
 
-    ```bash
-    nix develop
-    bun install
-    ```
+   ```bash
+   nix develop
+   bun install
+   ```
 
-3.
-    That's it so far I'm afraid.
+3. Run the server:
+
+   ```bash
+   bun dev
+   ```
 
 ## Database Schema
 
 ### artists
 
-| Column | Type |
-|--------|------|
-| artist_id | int |
-| artist_name | string |
-| artist_type_id | int |
-| artist_image_url | url |
-| spotify_url | url |
-| spotify_desc | url or null |
+| Column           | Type        |
+| ---------------- | ----------- |
+| artist_id        | int         |
+| artist_name      | string      |
+| artist_type_id   | int         |
+| artist_image_url | url         |
+| spotify_url      | url         |
+| spotify_desc     | url or null |
 
 ### genres
 
-| Column | Type |
-|--------|------|
-| genre_id | int |
+| Column     | Type   |
+| ---------- | ------ |
+| genre_id   | int    |
 | genre_name | string |
 
 ### types
 
-| Column | Type |
-|--------|------|
-| type_id | int |
+| Column    | Type   |
+| --------- | ------ |
+| type_id   | int    |
 | type_name | string |
 
 **Type mapping:** 1 = band, 2 = duo, 3 = solo, 4 = trio
 
 ### songs
 
-| Column | Type |
-|--------|------|
-| song_id | int |
-| title | string |
-| artist_id | int |
-| genre_id | int |
-| year | int |
-| bpm | int |
-| energy | int |
-| danceability | int |
-| loudness | int |
-| liveness | int |
-| valence | int |
-| duration | int |
-| acousticness | int |
-| speechiness | int |
-| popularity | int |
+| Column       | Type   |
+| ------------ | ------ |
+| song_id      | int    |
+| title        | string |
+| artist_id    | int    |
+| genre_id     | int    |
+| year         | int    |
+| bpm          | int    |
+| energy       | int    |
+| danceability | int    |
+| loudness     | int    |
+| liveness     | int    |
+| valence      | int    |
+| duration     | int    |
+| acousticness | int    |
+| speechiness  | int    |
+| popularity   | int    |
 
 ### playlists
 
-| Column | Type |
-|--------|------|
-| id | int |
-| playlist_id | int |
-| song_id | int |
+| Column      | Type |
+| ----------- | ---- |
+| id          | int  |
+| playlist_id | int  |
+| song_id     | int  |
 
 ### sqlite_sequence
 
-| Column | Type |
-|--------|------|
-| name | string |
-| seq | int |
+| Column | Type   |
+| ------ | ------ |
+| name   | string |
+| seq    | int    |
 
-**Current sequences:** playlists at 30
+## Test Cases
 
-## API Routes
+> **Note:** For the `/api/mood/coffee` route, songs with an `acousticness` value of 0 are assigned a score of 0 (rather than dividing by zero).
 
-### Artists
-
-| Method | Endpoint | Description | Completed |
-|--------|----------|-------------|-----------|
-| GET | `/api/artists` | All artists sorted by name | ✅ |
-| GET | `/api/artists/:id` | Single artist by ID | ✅ |
-| GET | `/api/artists/averages/:id` | Average song metrics for artist | ✅ |
-
-### Genres
-
-| Method | Endpoint | Description | Completed |
-|--------|----------|-------------|-----------|
-| GET | `/api/genres` | All genres | ✅ |
-
-### Songs
-
-| Method | Endpoint | Description | Completed |
-|--------|----------|-------------|-----------|
-| GET | `/api/songs` | All songs sorted by title | ✅ |
-| GET | `/api/songs/sort/:order` | Songs sorted by field (id, title, artist, genre, year, duration) | ✅ |
-| GET | `/api/songs/:id` | Single song by ID | ✅ |
-| GET | `/api/songs/search/begin/:substring` | Songs where title begins with substring | ✅ |
-| GET | `/api/songs/search/any/:substring` | Songs where title contains substring | ✅ |
-| GET | `/api/songs/search/year/:year` | Songs from specified year | ✅ |
-| GET | `/api/songs/artist/:id` | All songs by artist | ✅ |
-| GET | `/api/songs/genre/:id` | All songs in genre | ✅ |
-
-### Playlists
-
-| Method | Endpoint | Description | Completed |
-|--------|----------|-------------|-----------|
-| GET | `/api/playlists/:id` | Songs in playlist | ✅ |
-
-### Mood
-
-| Method | Endpoint | Description | Completed |
-|--------|----------|-------------|-----------|
-| GET | `/api/mood/dancing/:count` | Top N songs by danceability | ✅ |
-| GET | `/api/mood/happy/:count` | Top N songs by valence | ✅ |
-| GET | `/api/mood/coffee/:count` | Top N songs by liveness/acousticness | ✅ |
-| GET | `/api/mood/studying/:count` | Top N songs by energy×speechiness | ✅ |
-
-> **Note:** Mood routes default to 20 if count is missing, < 1, or > 20
-
-> **Note (again):** For the `/api/mood/coffee` route, songs with an `acousticness` value of 0 are assigned a score of 0 (rather than dividing by zero).
+- [/api/artists](https://comp-4513-asg-1.matthew-hre.com/api/artists)
+- [/api/artists/129](https://comp-4513-asg-1.matthew-hre.com/api/artists/129)
+- [/api/artists/sdfjkhsdf](https://comp-4513-asg-1.matthew-hre.com/api/artists/sdfjkhsdf)
+- [/api/artists/averages/129](https://comp-4513-asg-1.matthew-hre.com/api/artists/averages/129)
+- [/api/genres](https://comp-4513-asg-1.matthew-hre.com/api/genres)
+- [/api/songs](https://comp-4513-asg-1.matthew-hre.com/api/songs)
+- [/api/songs/sort/artist](https://comp-4513-asg-1.matthew-hre.com/api/songs/sort/artist)
+- [/api/songs/sort/year](https://comp-4513-asg-1.matthew-hre.com/api/songs/sort/year)
+- [/api/songs/sort/duration](https://comp-4513-asg-1.matthew-hre.com/api/songs/sort/duration)
+- [/api/songs/1010](https://comp-4513-asg-1.matthew-hre.com/api/songs/1010)
+- [/api/songs/sjdkfhsdkjf](https://comp-4513-asg-1.matthew-hre.com/api/songs/sjdkfhsdkjf)
+- [/api/songs/search/begin/love](https://comp-4513-asg-1.matthew-hre.com/api/songs/search/begin/love)
+- [/api/songs/search/begin/sdjfhs](https://comp-4513-asg-1.matthew-hre.com/api/songs/search/begin/sdjfhs)
+- [/api/songs/search/any/love](https://comp-4513-asg-1.matthew-hre.com/api/songs/search/any/love)
+- [/api/songs/search/year/2017](https://comp-4513-asg-1.matthew-hre.com/api/songs/search/year/2017)
+- [/api/songs/search/year/2027](https://comp-4513-asg-1.matthew-hre.com/api/songs/search/year/2027)
+- [/api/songs/artist/149](https://comp-4513-asg-1.matthew-hre.com/api/songs/artist/149)
+- [/api/songs/artist/7834562](https://comp-4513-asg-1.matthew-hre.com/api/songs/artist/7834562)
+- [/api/songs/genre/115](https://comp-4513-asg-1.matthew-hre.com/api/songs/genre/115)
+- [/api/playlists](https://comp-4513-asg-1.matthew-hre.com/api/playlists)
+- [/api/playlists/3](https://comp-4513-asg-1.matthew-hre.com/api/playlists/3)
+- [/api/playlists/35362](https://comp-4513-asg-1.matthew-hre.com/api/playlists/35362)
+- [/api/mood/dancing/5](https://comp-4513-asg-1.matthew-hre.com/api/mood/dancing/5)
+- [/api/mood/dancing/500](https://comp-4513-asg-1.matthew-hre.com/api/mood/dancing/500)
+- [/api/mood/dancing/ksdjf](https://comp-4513-asg-1.matthew-hre.com/api/mood/dancing/ksdjf)
+- [/api/mood/happy/8](https://comp-4513-asg-1.matthew-hre.com/api/mood/happy/8)
+- [/api/mood/happy](https://comp-4513-asg-1.matthew-hre.com/api/mood/happy)
+- [/api/mood/coffee/10](https://comp-4513-asg-1.matthew-hre.com/api/mood/coffee/10)
+- [/api/mood/studying/15](https://comp-4513-asg-1.matthew-hre.com/api/mood/studying/15)
