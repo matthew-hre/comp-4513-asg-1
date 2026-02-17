@@ -3,7 +3,7 @@ import { getDb } from "../db.js";
 
 const router = Router();
 
-router.get("/dancing/:count", (req, res) => {
+router.get("/dancing/:count?", (req, res) => {
   try {
     let { count } = req.params;
 
@@ -51,7 +51,7 @@ router.get("/dancing/:count", (req, res) => {
   }
 });
 
-router.get("/happy/:count", (req, res) => {
+router.get("/happy/:count?", (req, res) => {
   try {
     let { count } = req.params;
 
@@ -99,7 +99,7 @@ router.get("/happy/:count", (req, res) => {
   }
 });
 
-router.get("/coffee/:count", (req, res) => {
+router.get("/coffee/:count?", (req, res) => {
   try {
     let { count } = req.params;
 
@@ -131,7 +131,7 @@ router.get("/coffee/:count", (req, res) => {
       FROM songs s
       LEFT JOIN artists a ON s.artist_id = a.artist_id
       LEFT JOIN genres g ON s.genre_id = g.genre_id
-      ORDER BY s.liveness / s.acousticness DESC
+      ORDER BY CASE WHEN s.acousticness = 0 THEN 0 ELSE s.liveness / s.acousticness END DESC
       LIMIT ?
     `).all(count);
 
@@ -148,7 +148,7 @@ router.get("/coffee/:count", (req, res) => {
   }
 });
 
-router.get("/studying/:count", (req, res) => {
+router.get("/studying/:count?", (req, res) => {
   try {
     let { count } = req.params;
 

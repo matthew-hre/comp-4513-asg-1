@@ -7,7 +7,7 @@ router.get("/", (_req, res) => {
   try {
     const db = getDb();
     const songs = db.query(`
-      SELECT 
+      SELECT
         s.song_id,
         s.title,
         s.year,
@@ -61,7 +61,7 @@ router.get("/sort/:order", (req, res) => {
     };
 
     const songs = db.query(`
-      SELECT 
+      SELECT
         s.song_id,
         s.title,
         s.year,
@@ -101,8 +101,13 @@ router.get("/artist/:id", (req, res) => {
 
     const db = getDb();
 
+    const artist = db.query(`SELECT artist_id FROM artists WHERE artist_id = ?`).get(id);
+    if (!artist) {
+      return res.status(404).json({ error: `No artist found with id ${id}` });
+    }
+
     const songs = db.query(`
-      SELECT 
+      SELECT
         s.song_id,
         s.title,
         s.year,
@@ -144,8 +149,13 @@ router.get("/genre/:id", (req, res) => {
 
     const db = getDb();
 
+    const genre = db.query(`SELECT genre_id FROM genres WHERE genre_id = ?`).get(id);
+    if (!genre) {
+      return res.status(404).json({ error: `No genre found with id ${id}` });
+    }
+
     const songs = db.query(`
-      SELECT 
+      SELECT
         s.song_id,
         s.title,
         s.year,
@@ -187,7 +197,7 @@ router.get("/search/begin/:substring", (req, res) => {
 
     const db = getDb();
     const songs = db.query(`
-      SELECT 
+      SELECT
         s.song_id,
         s.title,
         s.year,
@@ -210,7 +220,10 @@ router.get("/search/begin/:substring", (req, res) => {
       ORDER BY s.title ASC
     `).all(`${substring}%`);
 
-    // sqlite's json_object returns strings, so we need to parse them
+    if (songs.length === 0) {
+      return res.status(404).json({ error: `No songs found beginning with "${substring}"` });
+    }
+
     const parsed = songs.map(song => ({
       ...song,
       artist: JSON.parse(song.artist),
@@ -228,7 +241,7 @@ router.get("/search/any/:substring", (req, res) => {
 
     const db = getDb();
     const songs = db.query(`
-      SELECT 
+      SELECT
         s.song_id,
         s.title,
         s.year,
@@ -251,7 +264,10 @@ router.get("/search/any/:substring", (req, res) => {
       ORDER BY s.title ASC
     `).all(`%${substring}%`);
 
-    // sqlite's json_object returns strings, so we need to parse them
+    if (songs.length === 0) {
+      return res.status(404).json({ error: `No songs found containing "${substring}"` });
+    }
+
     const parsed = songs.map(song => ({
       ...song,
       artist: JSON.parse(song.artist),
@@ -269,7 +285,7 @@ router.get("/search/year/:year", (req, res) => {
 
     const db = getDb();
     const songs = db.query(`
-      SELECT 
+      SELECT
         s.song_id,
         s.title,
         s.year,
@@ -292,7 +308,10 @@ router.get("/search/year/:year", (req, res) => {
       ORDER BY s.title ASC
     `).all(year);
 
-    // sqlite's json_object returns strings, so we need to parse them
+    if (songs.length === 0) {
+      return res.status(404).json({ error: `No songs found for year ${year}` });
+    }
+
     const parsed = songs.map(song => ({
       ...song,
       artist: JSON.parse(song.artist),
@@ -310,7 +329,7 @@ router.get("/:id", (req, res) => {
 
     const db = getDb();
     const song = db.query(`
-      SELECT 
+      SELECT
         s.song_id,
         s.title,
         s.year,

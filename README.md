@@ -132,7 +132,7 @@ This is a NodeJS REST API that serves data regarding songs, artists, and genres 
 
 | Method | Endpoint | Description | Completed |
 |--------|----------|-------------|-----------|
-| GET | `/api/playlists/:id` | Songs in playlist | ❌ |
+| GET | `/api/playlists/:id` | Songs in playlist | ✅ |
 
 ### Mood
 
@@ -144,3 +144,5 @@ This is a NodeJS REST API that serves data regarding songs, artists, and genres 
 | GET | `/api/mood/studying/:count` | Top N songs by energy×speechiness | ✅ |
 
 > **Note:** Mood routes default to 20 if count is missing, < 1, or > 20
+
+> **Note (again):** For the `/api/mood/coffee` route, songs with an `acousticness` value of 0 are assigned a score of 0 (rather than dividing by zero).
